@@ -1,0 +1,12 @@
+program_options:
+  automount: true
+device_config:
+  # Ignore specific drives, change as needed
+  - id_uuid: "243a3689-a0df-4051-9d10-2c662c620514"
+    ignore: true
+  - id_uuid: "7416c4b6-e9bc-456e-813e-e1b7dec1dd59"
+    ignore: true
+  # Allow other filesystems
+  - is_block: true
+    is_filesystem: true
+    ignore: false

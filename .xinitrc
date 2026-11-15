@@ -69,6 +69,9 @@ start_and_wait nm-applet
 # Theme set
 gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark"
 
+# Mount disks
+udiskie --automount &
+
 # ======================================================
 # Launch Compositor
 # ======================================================
