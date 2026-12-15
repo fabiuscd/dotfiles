@@ -10,19 +10,19 @@ return {
 
 		keys = {
 			{
-				"<leader>e",
+				"<leader>fe",
 				"<cmd>Yazi<cr>",
-				desc = "Explorer (Yazi)",
+				desc = "Yazi (File)",
 			},
 			{
-				"<leader>E",
+				"<leader>fE",
 				"<cmd>Yazi cwd<cr>",
-				desc = "Explorer (CWD)",
+				desc = "Yazi (CWD)",
 			},
 			{
-				"<leader>r",
+				"<leader>fr",
 				"<cmd>Yazi toggle<cr>",
-				desc = "Resume Yazi",
+				desc = "Yazi (Resume)",
 			},
 		},
 

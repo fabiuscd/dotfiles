@@ -15,8 +15,8 @@ opt.showmode = false
 -- Tabs
 opt.tabstop = 4
 opt.shiftwidth = 4
-opt.softtabstop = 4
-opt.expandtab = true
+opt.softtabstop = 0
+opt.expandtab = false
 opt.smartindent = false
 
 -- Search
