@@ -39,3 +39,45 @@ map("n", "<leader>fs", "<cmd>Telescope grep_string<CR>", { desc = "Grep Word" })
 map("n", "<leader>fo", "<cmd>Telescope vim_options<CR>", { desc = "Vim Options" })
 map("n", "<leader>fR", "<cmd>Telescope registers<CR>", { desc = "Registers" })
 map("n", "<leader>fC", "<cmd>Telescope colorscheme<CR>", { desc = "Colorscheme" })
+
+-------------------------------------------------
+-- Create Nvim Panes
+-------------------------------------------------
+
+-- Splits
+vim.keymap.set("n", "<leader>v", "<cmd>vsplit<CR>", { desc = "Vertical split" })
+vim.keymap.set("n", "<leader>s", "<cmd>split<CR>", { desc = "Horizontal split" })
+vim.keymap.set("n", "<leader>x", "<cmd>close<CR>", { desc = "Close split" })
+vim.keymap.set("n", "<leader>=", "<cmd>wincmd =<CR>", { desc = "Equalize splits" })
+vim.keymap.set("n", "<leader>o", "<cmd>only<CR>", { desc = "Close other splits" })
+
+-------------------------------------------------
+-- Resize Mode
+-------------------------------------------------
+
+vim.keymap.set("n", "<leader>w", function()
+	local buf = vim.api.nvim_get_current_buf()
+
+	local function exit_resize_mode()
+		for _, key in ipairs({ "h", "j", "k", "l", "<Esc>" }) do
+			pcall(vim.keymap.del, "n", key, { buffer = buf })
+		end
+
+		vim.notify("Resize mode disabled")
+	end
+
+	local opts = {
+		buffer = buf,
+		silent = true,
+		nowait = true,
+	}
+
+	vim.keymap.set("n", "h", "<cmd>vertical resize -5<CR>", opts)
+	vim.keymap.set("n", "l", "<cmd>vertical resize +5<CR>", opts)
+	vim.keymap.set("n", "j", "<cmd>resize +5<CR>", opts)
+	vim.keymap.set("n", "k", "<cmd>resize -5<CR>", opts)
+
+	vim.keymap.set("n", "<Esc>", exit_resize_mode, opts)
+
+	vim.notify("Resize mode: h/j/k/l | ESC to exit")
+end, { desc = "Enter resize mode" })
